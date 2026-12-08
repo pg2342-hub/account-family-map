@@ -1,0 +1,774 @@
+{
+ "hash": "247a41ae34b6d2b3",
+ "model": "claude-opus-5-5",
+ "cost_usd": 3.3727,
+ "usage": {
+  "input_tokens": 9314,
+  "output_tokens": 89569,
+  "cache_read_input_tokens": 1764101,
+  "cache_creation_input_tokens": 284779,
+  "searches": 157
+ },
+ "items": [
+  {
+   "id": "d000",
+   "rows": [
+    "A0223",
+    "A0524",
+    "A0525",
+    "A0681",
+    "A0685",
+    "A0686",
+    "A1108",
+    "A1404",
+    "A1405",
+    "A1481",
+    "A1482",
+    "A1494",
+    "A1504"
+   ],
+   "parent": "Arctic Slope Regional Corporation (ASRC Federal Holding Company)",
+   "confidence": 85,
+   "verdict": "unclear",
+   "owner": null,
+   "outside": [],
+   "source": "https://www.asrcfederal.com/contract-vehicles-and-certifications/",
+   "note": "ASRC Federal's site lists Arctic Slope Technical Services, Inc. as a subsidiary, but the ownership of the other listed businesses (notably Arctic Slope Consulting Services, Inc., Highland Technology Services Inc., ASRC Federal Cyber, and ASRC Federal Agile Management) could not be checked against sources."
+  },
+  {
+   "id": "d001",
+   "rows": [
+    "A0271",
+    "A0946",
+    "A0272",
+    "A0947",
+    "A0367",
+    "A0559",
+    "A0558",
+    "A0704",
+    "A1070",
+    "A1071",
+    "A1241",
+    "A1242"
+   ],
+   "parent": "L3Harris Technologies, Inc.",
+   "confidence": 93,
+   "verdict": "same owner",
+   "owner": "L3Harris Technologies, Inc.",
+   "outside": [],
+   "source": "https://www.sec.gov/Archives/edgar/data/1039101/000114036119012103/form8k.htm",
+   "note": "This SEC 8-K shows L3 Technologies merged into Harris on June 29, 2019, forming L3Harris; L-3 bought ForceX in October 2015 and L3 bought Linchpin Labs in 2018, all before FY2025."
+  },
+  {
+   "id": "d002",
+   "rows": [
+    "A0007",
+    "A0034",
+    "A0049",
+    "A0104",
+    "A1681",
+    "A0047",
+    "A0569",
+    "A0048",
+    "A0570",
+    "A0610",
+    "A0842"
+   ],
+   "parent": "Leidos Holdings, Inc.",
+   "confidence": 88,
+   "verdict": "same owner",
+   "owner": "Leidos Holdings, Inc.",
+   "outside": [],
+   "source": "https://www.sec.gov/Archives/edgar/data/1336920/000133692021000010/ldos-20210101.htm",
+   "note": "Leidos's SEC filings show that Abacus Innovations Corporation was renamed Leidos Innovations Corporation in August 2016 and that Leidos bought 1901 Group on January 14, 2021; Leidos's 2021 purchase of SealingTech is from memory and still needs a source."
+  },
+  {
+   "id": "d003",
+   "rows": [
+    "A0249",
+    "A0250",
+    "A0867",
+    "A0890",
+    "A1064",
+    "A1087",
+    "A1088",
+    "A1479",
+    "A1489",
+    "A1691",
+    "A1692"
+   ],
+   "parent": "Ukpea\u0121vik I\u00f1upiat Corporation (UIC) / Bowhead Family of Companies",
+   "confidence": 88,
+   "verdict": "unclear",
+   "owner": "Ukpea\u0121vik I\u00f1upiat Corporation (UIC)",
+   "outside": [],
+   "source": "https://uicalaska.com/careers/recruitment/",
+   "note": "UIC's recruitment page lists seven of the eleven names as UIC Government Services subsidiaries, but Bowhead Information Technology, Bowhead Engineering Science and Technology LLC, Bowhead Logistics Management LLC and Bowhead Technical Solutions LLC do not appear there under those names and could not be verified."
+  },
+  {
+   "id": "d004",
+   "rows": [
+    "A0461",
+    "A0208",
+    "A0342",
+    "A0414",
+    "A0460",
+    "A0593",
+    "A0635",
+    "A0889",
+    "A1347",
+    "A0072",
+    "A0976"
+   ],
+   "parent": "Koniag, Inc.",
+   "confidence": 75,
+   "verdict": "unclear",
+   "owner": null,
+   "outside": [
+    "TKC INTEGRATION SERVICES LIMITED LIABILITY COMPANY",
+    "TKC GLOBAL SOLUTIONS, LLC"
+   ],
+   "source": "https://www.koniag-gs.com/companies/",
+   "note": "Koniag Government Services' companies page lists Eagle Harbor Solutions, Kadiak and Koniag Emerging Technologies, but no source found shows Koniag owning TKC Global Solutions or TKC Integration Services in FY2025, and an older Washington Post list puts both under NANA Regional Corporation."
+  },
+  {
+   "id": "d005",
+   "rows": [
+    "A0011",
+    "A0040",
+    "A0703",
+    "A0183",
+    "A0351",
+    "A0184",
+    "A0339",
+    "A1919",
+    "A1920"
+   ],
+   "parent": "CACI International Inc",
+   "confidence": 88,
+   "verdict": "same owner",
+   "owner": "CACI International Inc",
+   "outside": [],
+   "source": "https://www.sec.gov/Archives/edgar/data/16058/000162828025038739/caci20250630ex211.htm",
+   "note": "CACI's FY2025 subsidiary list (Exhibit 21.1) names CACI, INC. \u2013 FEDERAL, CACI NSS, LLC, CACI Enterprise Solutions, LLC and CACI-ISS, LLC; CACI bought ID Technologies (now CACI IDT) on December 29, 2021, before FY2025; the 'CACI ISS Incorporated' spelling was assumed to be a duplicate of CACI-ISS, LLC and was not checked separately."
+  },
+  {
+   "id": "d006",
+   "rows": [
+    "A0009",
+    "A0361",
+    "A0008",
+    "A0050",
+    "A0105",
+    "A1682",
+    "A0010",
+    "A1470",
+    "A0383"
+   ],
+   "parent": "Science Applications International Corporation (SAIC)",
+   "confidence": 80,
+   "verdict": "same owner",
+   "owner": "Science Applications International Corporation (SAIC)",
+   "outside": [],
+   "source": "https://www.sec.gov/Archives/edgar/data/1571123/000119312513095961/d491894dex991.htm",
+   "note": "SAIC Gemini, Inc. is the former name of today's SAIC (SEC CIK 1571123), and SAIC finished buying Engility in January 2019, making it a wholly owned subsidiary before fiscal 2025."
+  },
+  {
+   "id": "d007",
+   "rows": [
+    "A0068",
+    "A0637",
+    "A1679",
+    "A0252",
+    "A0253",
+    "A0638",
+    "A0973",
+    "A0974",
+    "A1680"
+   ],
+   "parent": "Northrop Grumman Corporation",
+   "confidence": 95,
+   "verdict": "same owner",
+   "owner": "Northrop Grumman Corporation",
+   "outside": [],
+   "source": "https://www.sec.gov/Archives/edgar/data/1133421/000089843003002012/dex21.htm",
+   "note": "Northrop Grumman's SEC subsidiary filings show Northrop Grumman Systems Corporation and Northrop Grumman Space & Mission Systems Corp. (formerly TRW) as 100% owned; the Information Technology entity is assumed to be Northrop's based on its name and should be checked against the 2021 sale of the IT services business to Veritas/Peraton."
+  },
+  {
+   "id": "d008",
+   "rows": [
+    "A0303",
+    "A0001",
+    "A0111",
+    "A0462",
+    "A0463",
+    "A0002",
+    "A0225",
+    "A0226"
+   ],
+   "parent": "General Dynamics Corporation",
+   "confidence": 88,
+   "verdict": "same owner",
+   "owner": "General Dynamics Corporation",
+   "outside": [],
+   "source": "https://www.defensenews.com/industry/2018/04/03/general-dynamics-completes-csra-acquisition/",
+   "note": "General Dynamics bought Anteon in 2006 (it became part of GDIT) and CSRA in April 2018 (folded into GDIT); CSC Government Solutions LLC was renamed CSRA LLC in 2016, and Advanced Information Systems merged into Mission Systems in 2015."
+  },
+  {
+   "id": "d009",
+   "rows": [
+    "A0541",
+    "A0812",
+    "A0824",
+    "A0925",
+    "A1069",
+    "A1287",
+    "A1338"
+   ],
+   "parent": "Chenega Corporation",
+   "confidence": 88,
+   "verdict": "same owner",
+   "owner": "Chenega Corporation",
+   "outside": [],
+   "source": "https://www.ausa.org/sponsors/chenega-military-intelligence-operations-support",
+   "note": "Chenega MIOS's AUSA sponsor page lists Chenega Analytic Business Solutions, Chenega IT Enterprise Services and Chenega Systems as its subsidiaries, and the other four companies are described as Chenega Corporation subsidiaries on Chenega MIOS pages, the SBA profile, Devex and GovTribe."
+  },
+  {
+   "id": "d010",
+   "rows": [
+    "A0482",
+    "A0587",
+    "A1272",
+    "A1285",
+    "A1286",
+    "A1663",
+    "A1664"
+   ],
+   "parent": "Cherokee Nation Businesses (Cherokee Nation)",
+   "confidence": 90,
+   "verdict": "same owner",
+   "owner": "Cherokee Nation (via Cherokee Nation Businesses, LLC)",
+   "outside": [],
+   "source": "https://www.cherokee-federal.com/companies",
+   "note": "Cherokee Federal's company page says all its businesses are 100% owned by the Cherokee Nation and lists System Solutions, Integrated Health, Solutions Link and Operational Solutions; Strategic Programs is on NAVAIR's Cherokee Federal page, Research Laboratories is documented as a CNB entity only as of 2013, and Distribution is matched to CND, LLC (Cherokee Nation Distributors), a wholly owned CNB subsidiary since 2008."
+  },
+  {
+   "id": "d011",
+   "rows": [
+    "A0380",
+    "A0381",
+    "A0671",
+    "A0672",
+    "A1828",
+    "A1969"
+   ],
+   "parent": "Katmai Government Services (Ouzinkie Native Corporation)",
+   "confidence": 84,
+   "verdict": "unclear",
+   "owner": "Ouzinkie Native Corporation",
+   "outside": [],
+   "source": "https://www.sweetspot.so/markets/federal/contractors/katmai-quantum-llc-sjcmx81v3zl9/",
+   "note": "Katmai Quantum, Katmai Diversified Services, Katmai Management Services and Katmai Integrated Solutions are each listed as subsidiaries of Ouzinkie Native Corporation, but no source checked covers who owns Katmai Simulations & Training LLC or Katmai Engineering LLC."
+  },
+  {
+   "id": "d012",
+   "rows": [
+    "A0005",
+    "A0006",
+    "A0031",
+    "A0822",
+    "A0465"
+   ],
+   "parent": "Booz Allen Hamilton Holding Corp",
+   "confidence": 85,
+   "verdict": "different owners",
+   "owner": "Booz Allen Hamilton Holding Corp",
+   "outside": [
+    "ATLAS RESEARCH LLC"
+   ],
+   "source": "https://mergr.com/atlas-research-acquired-by-customer-value-partners",
+   "note": "Atlas Research was acquired by Customer Value Partners (CVP) on August 24, 2021, not by Booz Allen, so it falls outside the Booz Allen Hamilton Holding Corp family; CVP's independence through FY2025 was not separately confirmed."
+  },
+  {
+   "id": "d013",
+   "rows": [
+    "A0642",
+    "A1575",
+    "A1576",
+    "A1622",
+    "A1759"
+   ],
+   "parent": "Goldbelt, Incorporated",
+   "confidence": 88,
+   "verdict": "same owner",
+   "owner": "Goldbelt, Incorporated",
+   "outside": [],
+   "source": "https://www.goldbelt.com/directory/",
+   "note": "Goldbelt's directory page lists Goldbelt Hawk, Goldbelt Nighthawk and Goldbelt Professional Services as its subsidiaries; Goldbelt Apex calls itself a wholly owned subsidiary of Goldbelt, Inc. on its LinkedIn page, but no Goldbelt-run page confirming Apex was checked."
+  },
+  {
+   "id": "d014",
+   "rows": [
+    "A0648",
+    "A1907",
+    "A1042",
+    "A1083",
+    "A1796"
+   ],
+   "parent": "The Aleut Corporation (via Aleut Federal)",
+   "confidence": 80,
+   "verdict": "same owner",
+   "owner": "The Aleut Corporation",
+   "outside": [],
+   "source": "https://www.sweetspot.so/markets/federal/contractors/aleut-services-llc-fmb2b3agsgq3/",
+   "note": "Aleut Services, AIT and AMS are documented as Aleut Federal subsidiaries under The Aleut Corporation, but for Aleut Aerospace Engineering the only evidence is The Aleut Corporation as registered agent, and its FY2025 status was not confirmed."
+  },
+  {
+   "id": "d015",
+   "rows": [
+    "A0151",
+    "A0152",
+    "A0182",
+    "A1518",
+    "A1763"
+   ],
+   "parent": "Parsons Corporation",
+   "confidence": 85,
+   "verdict": "different owners",
+   "owner": "Parsons Corporation",
+   "outside": [
+    "SEGOVIA INCORPORATED"
+   ],
+   "source": "https://www.parsons.com/2022/06/parsons-completes-acquisition-of-xator-corporation/",
+   "note": "Parsons completed its acquisition of Xator Corporation on June 1, 2022, but Segovia Inc. was acquired by Inmarsat in 2009 (spacenews.com/inmarsat-acquires-segovia-boost-government-business/) and has no link to Parsons."
+  },
+  {
+   "id": "d016",
+   "rows": [
+    "A0079",
+    "A0080",
+    "A1716",
+    "A1717"
+   ],
+   "parent": "BlueCross BlueShield of South Carolina",
+   "confidence": 85,
+   "verdict": "same owner",
+   "owner": "BlueCross BlueShield of South Carolina",
+   "outside": [],
+   "source": "https://corporate.palmettogba.com/media/r1wnhe5l/palmetto_gba_2023_financials.pdf",
+   "note": "Palmetto GBA's financial report names BlueCross BlueShield of South Carolina as its sole member, and USAspending.gov lists that company as the parent of Companion Data Services LLC."
+  },
+  {
+   "id": "d017",
+   "rows": [
+    "A0126",
+    "A0127",
+    "A0720",
+    "A0721"
+   ],
+   "parent": "CDW Corporation",
+   "confidence": 85,
+   "verdict": "same owner",
+   "owner": "CDW Corporation",
+   "outside": [],
+   "source": "https://finance.yahoo.com/news/force-3-now-sirius-federal-130000888.html",
+   "note": "Sirius Computer Solutions bought Force 3 in 2016 and renamed it Sirius Federal in March 2021, then CDW bought Sirius in December 2021; CDW-G is CDW Government LLC, CDW's government subsidiary (no source found for this here, so check CDW's 10-K Exhibit 21)."
+  },
+  {
+   "id": "d018",
+   "rows": [
+    "A0726",
+    "A0727",
+    "A0792",
+    "A0793"
+   ],
+   "parent": "Nisga'a Commercial Group (Nisga'a Lisims Government)",
+   "confidence": 80,
+   "verdict": "same owner",
+   "owner": "Goldbelt, Inc.",
+   "outside": [],
+   "source": "https://www.linkedin.com/company/nisga-a-group/",
+   "note": "The Nisga'a Group LinkedIn page describes it as the Nisga'a companies under the Goldbelt, Inc. umbrella and names Nisga'a Tek and Nisga'a CIOps, so the proposed parent Nisga'a Lisims Government is incorrect."
+  },
+  {
+   "id": "d019",
+   "rows": [
+    "A0018",
+    "A0019",
+    "A1595",
+    "A1902"
+   ],
+   "parent": "Oracle Corporation",
+   "confidence": 92,
+   "verdict": "same owner",
+   "owner": "Oracle Corporation",
+   "outside": [],
+   "source": "https://www.oracle.com/news/announcement/oracle-completes-acquisition-of-cerner-2022-06-07/",
+   "note": "Oracle's press release says its purchase of Cerner Corporation closed on June 8, 2022, before FY2025; Cerner Government Services was renamed Oracle Health Government Services (VA contract change, Jan 22, 2025); and Oracle America, Inc. is a wholly owned Oracle subsidiary."
+  },
+  {
+   "id": "d020",
+   "rows": [
+    "A1038",
+    "A1039",
+    "A1091",
+    "A1092"
+   ],
+   "parent": "UnitedHealth Group (Optum)",
+   "confidence": 80,
+   "verdict": "unclear",
+   "owner": null,
+   "outside": [
+    "Q.S.S., Inc."
+   ],
+   "source": "https://www.optum.com/content/dam/optum3/optum/en/resources/sell-sheet/WF1325398_OSTS%20CMS%20sell%20sheet%20final%206.28.19.pdf",
+   "note": "Picis/Optum Clinical Solutions and OptumServe Technology Services (formerly Quality Software Services Inc., QSSI) are UnitedHealth/Optum subsidiaries, but no source ties the entity named 'Q.S.S., Inc.' to QSSI or UnitedHealth."
+  },
+  {
+   "id": "d021",
+   "rows": [
+    "A0692",
+    "A0693",
+    "A0843",
+    "A1105"
+   ],
+   "parent": "Cayuse Holdings LLC",
+   "confidence": 85,
+   "verdict": "same owner",
+   "owner": "Confederated Tribes of the Umatilla Indian Reservation (via Cayuse Holdings LLC)",
+   "outside": [],
+   "source": "https://ctuir.org/tribal-enterprises/cayuse-holdings/",
+   "note": "The CTUIR page says the tribe created Cayuse Holdings, LLC in 2018 and lists Cayuse Technologies, Cayuse Federal Services and Cayuse Native Hawaiian Veterans among its subsidiaries."
+  },
+  {
+   "id": "d022",
+   "rows": [
+    "A1218",
+    "A1348",
+    "A1824",
+    "A1890"
+   ],
+   "parent": "St. George Tanaq Corporation",
+   "confidence": 80,
+   "verdict": "unclear",
+   "owner": "St. George Tanaq Corporation",
+   "outside": [],
+   "source": "https://tanaqsupportservs.com/about-us/",
+   "note": "Company sites and contractor records confirm Tanaq Support Services, Tanaq Technical Services and Tanaq Management Services as St. George Tanaq Corporation subsidiaries, but no source was found linking TANAQ SERVICES INCORPORATED to that parent or to any other owner."
+  },
+  {
+   "id": "d023",
+   "rows": [
+    "A0100",
+    "A0554",
+    "A0167"
+   ],
+   "parent": "Guidehouse Inc.",
+   "confidence": 90,
+   "verdict": "same owner",
+   "owner": "Bain Capital",
+   "outside": [],
+   "source": "https://guidehouse.com/news/corporate-news/2023/guidehouse-completes-transaction-with-bain-capital",
+   "note": "Guidehouse's December 14, 2023 press release says Bain Capital closed its acquisition of Guidehouse from Veritas Capital before FY2025 began; Guidehouse Digital LLC is believed to be the renamed Dovel Technologies (bought by Guidehouse in 2021), but that name change was not confirmed with a source."
+  },
+  {
+   "id": "d024",
+   "rows": [
+    "A0439",
+    "A1511",
+    "A1512"
+   ],
+   "parent": "AT&T Inc.",
+   "confidence": 88,
+   "verdict": "different owners",
+   "owner": "AT&T Inc.",
+   "outside": [
+    "A T & T GOVERNMENT SOLUTIONS,"
+   ],
+   "source": "https://www.businesswire.com/news/home/20210401005775/en/Tyto-Athene-Completes-Acquisition-of-ATTs-Defense-Sector-Focused-IT-Professional-Services-Business-Expands-Management-Team-and-Board-of-Directors",
+   "note": "Tyto Athene finished buying AT&T Government Solutions, Inc. from AT&T on April 1, 2021, while AT&T Corp merged into AT&T Enterprises, LLC, a wholly owned AT&T Inc. subsidiary, around May 1, 2024."
+  },
+  {
+   "id": "d025",
+   "rows": [
+    "A0062",
+    "A0264",
+    "A0265"
+   ],
+   "parent": "Maximus, Inc.",
+   "confidence": 75,
+   "verdict": "same owner",
+   "owner": "Maximus, Inc.",
+   "outside": [],
+   "source": "https://www.sec.gov/Archives/edgar/data/1032220/000103222021000029/mms-20210304.htm",
+   "note": "Maximus's March 2021 SEC filing says its wholly owned subsidiary Maximus Federal Services, Inc. bought the federal division of Attain, LLC, which Attain says kept the Attain, LLC name; Maximus Federal Technology Solutions, LLC is linked only by its name and McLean address and should be checked against Maximus's latest subsidiary list."
+  },
+  {
+   "id": "d026",
+   "rows": [
+    "A0848",
+    "A0933",
+    "A0934"
+   ],
+   "parent": "V2X, Inc.",
+   "confidence": 85,
+   "verdict": "same owner",
+   "owner": "V2X, Inc.",
+   "outside": [],
+   "source": "https://www.sec.gov/Archives/edgar/data/1601548/000160154824000004/exhibit21-subsidiaries.htm",
+   "note": "V2X's SEC subsidiary list names Vertex Modernization and Sustainment LLC, and Vectrus's filings say Vectrus Systems Corporation (now V2X Systems LLC, CAGE 1D510) was formerly Exelis Systems Corporation."
+  },
+  {
+   "id": "d027",
+   "rows": [
+    "A0387",
+    "A0511",
+    "A1065"
+   ],
+   "parent": "Akima, LLC (NANA Regional Corporation)",
+   "confidence": 88,
+   "verdict": "same owner",
+   "owner": "NANA Regional Corporation, Inc. (via Akima, LLC)",
+   "outside": [],
+   "source": "https://www.usaspending.gov/award/CONT_AWD_W15QKN25F0201_9700_W15QKN23D0004_9700",
+   "note": "USAspending lists NANA Regional Corporation, Inc. as parent of Akima Systems Engineering LLC on an FY2025 Army order, akima.com lists Akima Secure Technologies as an Akima company, and Akima Data Management's parent should be checked under UEI XQJFSL4MCKR9 because only third-party databases link it to the Akima/NANA family."
+  },
+  {
+   "id": "d028",
+   "rows": [
+    "A1182",
+    "A0090",
+    "A1049"
+   ],
+   "parent": "Cognosante, LLC (acquired by Accenture Federal Services, 2024)",
+   "confidence": 85,
+   "verdict": "same owner",
+   "owner": "Accenture plc (via Accenture Federal Services)",
+   "outside": [],
+   "source": "https://newsroom.accenture.com/news/2024/accenture-federal-services-completes-acquisition-of-cognosante",
+   "note": "Accenture's May 20, 2024 press release says Accenture Federal Services completed its acquisition of Cognosante, before FY2025 began; Cognosante's own site lists Cognosante, LLC as parent of Cognosante CDS, LLC, and Cognosante MVH LLC is tied by name and Cognosante's Falls Church address in contract databases."
+  },
+  {
+   "id": "d029",
+   "rows": [
+    "A0044",
+    "A0732",
+    "A0733"
+   ],
+   "parent": "IBM Corporation",
+   "confidence": 72,
+   "verdict": "same owner",
+   "owner": "IBM Corporation",
+   "outside": [],
+   "source": "https://newsroom.ibm.com/2022-12-07-IBM-to-Acquire-Octo",
+   "note": "IBM agreed to buy Octo Consulting Group on December 7, 2022 and closed on December 31, 2022, and Octo had bought Connexta as a wholly owned subsidiary in July 2019, so IBM ultimately owned all three businesses in fiscal year 2025."
+  },
+  {
+   "id": "d030",
+   "rows": [
+    "A0125",
+    "A0343",
+    "A1229"
+   ],
+   "parent": "By Light Professional IT Services LLC",
+   "confidence": 93,
+   "verdict": "same owner",
+   "owner": "Sagewind Capital",
+   "outside": [],
+   "source": "https://www.washingtontechnology.com/companies/2026/02/light-acquires-another-simulation-training-tech-outfit/411328/",
+   "note": "Both entries are the same business spelled two ways, and Washington Technology reports that private equity firm Sagewind Capital has owned By Light since 2017, with no sale found during FY2025."
+  },
+  {
+   "id": "d031",
+   "rows": [
+    "A0185",
+    "A0444",
+    "A1672"
+   ],
+   "parent": "Nakupuna Companies",
+   "confidence": 85,
+   "verdict": "same owner",
+   "owner": "Nakupuna Foundation",
+   "outside": [],
+   "source": "https://nakupuna.com/privacy-policy/",
+   "note": "Nakupuna's privacy policy defines the Nakupuna Family of Companies as the Nakupuna Foundation and its subsidiaries, naming Nakupuna Solutions, LLC, Nakupuna Consulting, LLC and Nakupuna Federal, LLC."
+  },
+  {
+   "id": "d032",
+   "rows": [
+    "A0246",
+    "A0333",
+    "A0628"
+   ],
+   "parent": "Peraton (Veritas Capital), which bought NTT DATA's U.S. federal business in 2021",
+   "confidence": 72,
+   "verdict": "unclear",
+   "owner": null,
+   "outside": [],
+   "source": "https://investor.northropgrumman.com/news-releases/news-release-details/northrop-grumman-sell-federal-it-and-mission-support-business",
+   "note": "Peraton's 2021 deals were for Northrop Grumman's federal IT business and Perspecta, not NTT DATA's federal business, so the parent is wrong; NTT DATA Services Federal Government, LLC still held federal contracts under the NTT DATA name in FY2026, but I didn't confirm who owns NTT DATA Federal Services, Inc. and NTT DATA FedHealth, Inc."
+  },
+  {
+   "id": "d033",
+   "rows": [
+    "A0655",
+    "A1220",
+    "A0576"
+   ],
+   "parent": "Seneca Holdings, LLC (Seneca Nation of Indians)",
+   "confidence": 78,
+   "verdict": "same owner",
+   "owner": "Seneca Nation of Indians (via Seneca Holdings, LLC / Seneca Nation Group)",
+   "outside": [],
+   "source": "https://senecanationgroup.com/our-companies/seneca-technologies/",
+   "note": "Seneca Nation Group's site lists Seneca Technologies as a wholly owned subsidiary of Seneca Holdings, the Seneca Nation's business arm; LinkedIn pages for Western Door Federal and Seneca Strategic Partners describe each the same way, and no sale during FY2025 was found."
+  },
+  {
+   "id": "d034",
+   "rows": [
+    "A0177",
+    "A0468",
+    "A1868"
+   ],
+   "parent": "Amentum Holdings, Inc.",
+   "confidence": 85,
+   "verdict": "same owner",
+   "owner": "Amentum Holdings, Inc.",
+   "outside": [],
+   "source": "https://www.sec.gov/Archives/edgar/data/2011286/000201128624000072/amtm-20240927.htm",
+   "note": "Amentum Holdings was formed on September 27, 2024 by merging legacy Amentum (which bought PAE in February 2022) with Jacobs' Critical Mission Solutions business, whose Jacobs Technology unit now goes by Amentum Technology, Inc."
+  },
+  {
+   "id": "d035",
+   "rows": [
+    "A1528",
+    "A0834",
+    "A0833"
+   ],
+   "parent": "Blue Yonder, Inc. (Panasonic)",
+   "confidence": 80,
+   "verdict": "same owner",
+   "owner": "Panasonic Holdings Corporation (via Blue Yonder, Inc.)",
+   "outside": [],
+   "source": "https://blueyonder.com/one-network",
+   "note": "Blue Yonder's site says it bought One Network Enterprises in August 2024 and that One Network is now Blue Yonder Defense Solutions, LLC, a Blue Yonder subsidiary; Panasonic finished buying all of Blue Yonder in September 2021."
+  },
+  {
+   "id": "d036",
+   "rows": [
+    "A0016",
+    "A0017",
+    "A0025"
+   ],
+   "parent": "Peraton Inc. (Veritas Capital)",
+   "confidence": 88,
+   "verdict": "same owner",
+   "owner": "Veritas Capital (via Peraton Inc.)",
+   "outside": [],
+   "source": "https://www.peraton.com/news/peraton-is-the-new-name-of-former-harris-corporation-government-services-business",
+   "note": "Harris IT Services Corporation was renamed Peraton Inc. in July 2017 after Veritas Capital bought it, and Peraton Enterprise Solutions LLC is the renamed Perspecta Enterprise Solutions LLC, which Veritas bought in 2021 and placed under Peraton."
+  },
+  {
+   "id": "d037",
+   "rows": [
+    "A0100",
+    "A0554",
+    "A0101"
+   ],
+   "parent": "Guidehouse Inc.",
+   "confidence": 92,
+   "verdict": "same owner",
+   "owner": "Bain Capital Private Equity (via Guidehouse Inc.)",
+   "outside": [],
+   "source": "https://guidehouse.com/news/corporate-news/2023/guidehouse-completes-transaction-with-bain-capital",
+   "note": "Bain Capital completed its $5.3 billion purchase of Guidehouse from Veritas Capital on December 14, 2023, before FY2025 began, and Guidehouse has owned Navigant Consulting since October 11, 2019."
+  },
+  {
+   "id": "d038",
+   "rows": [
+    "A0539",
+    "A0540",
+    "A0717"
+   ],
+   "parent": "Chickasaw Nation Industries, Inc.",
+   "confidence": 85,
+   "verdict": "same owner",
+   "owner": "Chickasaw Nation Industries, Inc.",
+   "outside": [],
+   "source": "https://chickasaw.com/chickasaw-strategic-pointe-awarded-ussf-contract",
+   "note": "CNI's site calls Chickasaw Strategic Pointe its subsidiary; federal registration data puts Chickasaw Service Solutions under CNI Government, LLC with ultimate parent the Chickasaw Nation; Texas records list CNI as the governing person of CNI Modular Construction, LLC, but its Texas franchise tax status has ended and its current status should be checked in Oklahoma's registry."
+  },
+  {
+   "id": "d039",
+   "rows": [
+    "A0124",
+    "A0366"
+   ],
+   "parent": "CAE Inc.",
+   "confidence": 85,
+   "verdict": "different owners",
+   "owner": "CAE Inc.",
+   "outside": [
+    "COLE ENGINEERING SERVICES, INC."
+   ],
+   "source": "https://www.channele2e.com/news/by-light-buys-cesi",
+   "note": "Cole Engineering Services was bought in 2019 by By Light Professional IT Services, which Sagewind Capital owns, so it is not part of CAE Inc. like CAE USA Inc. is."
+  },
+  {
+   "id": "d040",
+   "rows": [
+    "A0410",
+    "A0438"
+   ],
+   "parent": "Tyto Athene LLC",
+   "confidence": 88,
+   "verdict": "same owner",
+   "owner": "Tyto Athene LLC",
+   "outside": [],
+   "source": "https://gotyto.com/contract-vehicle/gsa-mas-tyto-gsi-non-it/",
+   "note": "Tyto Athene's GSA MAS page lists Tyto Government Solutions, Inc. (CAGE 7N699, formerly AT&T Government Solutions, Inc.) with Parent Company: Tyto Athene, LLC; Arlington Capital Partners' FY2025 ownership of Tyto Athene was not re-checked."
+  },
+  {
+   "id": "d041",
+   "rows": [
+    "A0029",
+    "A0114"
+   ],
+   "parent": "Salient CRGT, Inc.",
+   "confidence": 80,
+   "verdict": "same owner",
+   "owner": "Welsh, Carson, Anderson & Stowe (via GovCIO, formerly GovernmentCIO)",
+   "outside": [],
+   "source": "https://govcio.com/news/governmentcio-a-welsh-carson-anderson-stowe-company-to-acquire-salient-crgt/",
+   "note": "Salient Federal Solutions bought ATS Corporation in April 2012 and later became Salient CRGT, which GovCIO bought in 2021; GovCIO's July 2025 press release still names it a Welsh, Carson, Anderson & Stowe company."
+  },
+  {
+   "id": "d042",
+   "rows": [
+    "A0216",
+    "A0601"
+   ],
+   "parent": "Lawelawe family (common owner not confirmed)",
+   "confidence": 70,
+   "verdict": "unclear",
+   "owner": null,
+   "outside": [],
+   "source": "https://www.highergov.com/awardee/lawelawe-defense-inc-12605230/",
+   "note": "Both businesses describe themselves as Native Hawaiian-owned 8(a) members of the Lawelawe portfolio based in Kailua, Hawaii, but no company page or filing found names the parent nonprofit or confirms that both belong to it."
+  },
+  {
+   "id": "d043",
+   "rows": [
+    "A1415",
+    "A1613"
+   ],
+   "parent": "Poarch Band of Creek Indians (PCI)",
+   "confidence": 85,
+   "verdict": "same owner",
+   "owner": "Poarch Band of Creek Indians",
+   "outside": [],
+   "source": "https://pci-ps.com/",
+   "note": "PCI-PS's website says it is owned by the Poarch Band of Creek Indians, and pcifederalservices.com/companies/pci-aviation says PCI Aviation is wholly owned by the same tribe through Ecke Holding Company LLC (PCI Federal)."
+  }
+ ]
+}
