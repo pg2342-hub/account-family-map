@@ -14,7 +14,7 @@ A per-account agent only sees activity on the account it owns. When a company's 
 
 ## Results on real data
 
-The list is the top 1,500 recipients of FY2025 federal contract dollars in NAICS 5415 (computer systems design) from USAspending.gov, plus 492 rows for other names those companies have used, 1,990 rows in all. 453 companies sit in two or more rows. The kit reads only what a CRM would hold (name, city, state). USAspending's parent field is the answer key.
+The list is 1,498 of the top 1,500 recipients of FY2025 federal contract dollars in NAICS 5415 (computer systems design) from USAspending.gov, plus 492 rows for other names those companies have used, 1,990 rows in all. 453 companies sit in two or more rows. The kit reads only what a CRM would hold (name, city, state). USAspending's parent field is the answer key.
 
 | Setup | Split companies made whole | Same-company row pairs joined |
 |---|---|---|
@@ -23,9 +23,9 @@ The list is the top 1,500 recipients of FY2025 federal contract dollars in NAICS
 | Fuzzy name match (90+) | 135 of 453 | 38% |
 | This kit | 222 of 453 | 59% |
 
-The review queue held 247 merges. The record agrees with 203. The record's parent field is self-reported and often stale, so the 44 it disputes were each checked again by Claude with web search, with a source link per answer. 32 turned out to be one company the record misses (Oracle and Cerner, Guidehouse and Navigant, Parsons and Xator, many Alaska Native corporation subsidiaries), 4 were wrong (AT&T Government Solutions now belongs to Tyto Athene, for example), and 8 were unclear. The fuzzy baseline's disputed pairs were not checked the same way.
+The review queue held 247 merges. The record agrees with 203. The record's parent field is self-reported and often stale, so the 44 it disputes were each checked again by Claude with web search, with a source link per answer. Sources support one owner for 32 of them, a few with one row still to confirm (Oracle and Cerner, Guidehouse and Navigant, Blue Yonder and One Network, many Alaska Native corporation subsidiaries), 4 were wrong (AT&T Government Solutions now belongs to Tyto Athene, for example), and 8 were unclear. The fuzzy baseline's disputed pairs were not checked the same way.
 
-Even exact-name merging needs a look: an old Leidos entity still carries the name Science Applications International Corporation, so the exact-name tier merges it with today's SAIC.
+Even exact-name merging needs a look. The record disputes 9 of the 32 exact merges, mostly stale records, but in two of them an old Leidos entity still carries the name Science Applications International Corporation, so the exact-name tier merges it with today's SAIC.
 
 Model cost: $1.60 to map the whole list (Message Batches API, cached instructions, Claude Opus 5.5) and $3.37 for the source check.
 
