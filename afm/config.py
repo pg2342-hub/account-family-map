@@ -1,0 +1,9 @@
+MODEL = "claude-opus-5-5"
+EFFORT_PARENT = "low"      # first pass: name each account's parent if Claude knows it
+EFFORT_JUDGE = "medium"    # second pass: decide which accounts in a block are one company family
+FISCAL_YEAR = "FY2025"
+TIME_PERIOD = {"start_date": "2024-10-01", "end_date": "2025-09-30"}
+NAICS_PREFIX = "5415"      # computer systems design and related services
+TOP_N = 1500               # recipients pulled, ranked by FY2025 contract dollars
+MAX_BLOCK = 24             # most accounts Claude sees in one block
+SUGGEST_MIN = 70           # judged merges at or above this confidence go to the review queue

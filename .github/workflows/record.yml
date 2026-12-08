@@ -1,0 +1,41 @@
+name: record
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "fetch, map, page, or all"
+        default: all
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: pull recipients and profiles from USAspending
+        if: inputs.steps == 'all' || inputs.steps == 'fetch'
+        run: |
+          python scripts/fetch_usaspending.py
+          python scripts/prepare.py
+      - name: map account families
+        if: inputs.steps == 'all' || inputs.steps == 'map'
+        run: |
+          python scripts/map_families.py
+          python scripts/evaluate.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: demo page
+        if: (inputs.steps == 'all' || inputs.steps == 'page' || inputs.steps == 'map') && hashFiles('runs/results.json') != ''
+        run: python scripts/build_demo.py
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add data runs docs || true
+          git commit -m "Record account pull, family map and demo page" || echo "no change"
+          git push

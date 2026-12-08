@@ -1,0 +1,4 @@
+anthropic>=0.60
+requests>=2.32
+rapidfuzz>=3.9
+pytest>=8.0
