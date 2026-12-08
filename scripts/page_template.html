@@ -52,6 +52,9 @@
 .v{white-space:nowrap;font-weight:500}
 .v.ok{color:var(--green)}
 .v.bad{white-space:normal;color:var(--ink)}
+.v.ok,.v.unc{white-space:normal}
+.v.unc{color:var(--ink-2)}
+td .ch{margin-top:3px}
 .v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
 .why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
 #cases tr.lit td{background:var(--green-wash)}
@@ -101,7 +104,7 @@
 .counts div+div{border-left:1px solid var(--rule)}
 .counts b{display:block;font:300 30px/1.1 var(--serif);color:var(--ink);margin-bottom:4px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:10px;padding:0 24px 18px}
-button.tile{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+button.tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
 button.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
 button.tile[aria-expanded=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
 .tile .name{font:400 17px/1.2 var(--serif);min-height:2.4em}
@@ -130,6 +133,8 @@ button.tile[aria-expanded=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px v
 .sig .val{font:300 20px var(--serif);fill:var(--ink);font-variant-numeric:tabular-nums}
 .sig .axis{font:400 12px var(--sans);fill:var(--ink-2)}
 .scroll{overflow-x:auto}
+.scroll.tall{max-height:620px;overflow-y:auto;border-bottom:1px solid var(--rule)}
+.scroll.tall thead th{position:sticky;top:0;background:var(--paper);z-index:1}
 table.t{width:100%;border-collapse:collapse;font-size:14.5px}
 table.t th{text-align:left;font:500 12.5px/1.3 var(--sans);color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--rule)}
 table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
@@ -152,7 +157,7 @@ table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:
 </style></head><body><main>
 <div class="head">
 <h1>Account family map</h1>
-<p class="lead">When every account gets its own AI agent, a company split across several CRM rows gets several agents, each seeing a slice. This kit groups a messy account list into company families before the agents start: exact matches merge on their own, and everything else goes to a short review queue with the evidence for each merge.</p>
+<p class="lead">When every account gets its own AI agent, a company split across several CRM rows gets several agents, each seeing a slice. This kit groups a messy account list into company families before the agents start. On %ROWS% real federal IT contractor accounts it put %WHOLEKIT% of %FAMS% split companies back into one account, against %WHOLEBASE% for fuzzy name matching, and every merge it was not sure of went to a person with the evidence attached.</p>
 </div>
 
 <section class="board" id="board" aria-labelledby="verdict-h">
@@ -169,41 +174,43 @@ table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:
  <div class="tiles" id="tiles"></div>
  <div class="more"><button type="button" id="moreBtn">Show every family</button></div>
  <div class="detail" id="detail" aria-live="polite"></div>
- <div class="legend2"><span><i style="background:var(--green)"></i>One owner sees the whole family</span><span><i style="background:var(--ink)"></i>Share one owner sees when the family is still split</span><span>Select a family to see its rows.</span></div>
+ <div class="legend2"><span><i style="background:var(--green)"></i>Every row is in one account</span><span><i style="background:var(--ink)"></i>Share of contract dollars the biggest row's owner sees</span><span>Select a company to see its rows.</span></div>
 </section>
 
 <div class="layout">
 <div class="content">
  <h2 id="why">Why split accounts matter</h2>
- <p class="point">A per-account agent watches its own account. If a contractor's parent, its subsidiaries and an old spelling of its name sit in four rows, four agents each see part of the company and none sees the pattern. The list below is %ROWS% real accounts; %FAMS% companies are spread across %ROWSMULTI% of those rows.</p>
+ <p class="point">A per-account agent watches its own account. If a contractor's parent, its subsidiaries and an old spelling of its name sit in four rows, four agents each see part of the company and none sees the pattern. The list here is %ROWS% real accounts, and %FAMS% companies are spread across %ROWSMULTI% of those rows. The chart counts how many of them end up as a single account.</p>
  %SIG%
 
  <h2 id="how">How it works</h2>
  <div class="tiers">
-  <div><h3>1. Safe merges</h3><p>Code only. Rows whose cleaned name and state match exactly merge on their own. <b>%SAFE% merges, %SAFEWRONG% wrong.</b></p></div>
+  <div><h3>1. Exact-name merges</h3><p>Code only. Rows whose cleaned name and state match exactly merge on their own. <b>%SAFE% merges.</b> One of them shows why even this tier needs a look: an old Leidos entity still carries the name Science Applications International Corporation, so it merges with today's SAIC, a different company.</p></div>
   <div><h3>2. Candidate blocks</h3><p>Accounts sharing a rare name word, or a parent Claude can name, go into small blocks. <b>%BLOCKS% blocks.</b></p></div>
-  <div><h3>3. Review queue</h3><p>Claude groups each block into families with a confidence and one line of evidence. Merges at 70 or more go to a person. <b>%QUEUE% merges: %QOK% right, %QBAD% wrong.</b></p></div>
+  <div><h3>3. Review queue</h3><p>Claude groups each block into families with a confidence and one line of evidence. Merges at 70 or more go to a person. Nothing here merges on its own. <b>%QUEUE% merges, %QOK% of them matching the government record.</b></p></div>
  </div>
 
  <h2 id="queue">The review queue</h2>
- <p class="note">Every merge the kit proposed, checked against the parent company USAspending records. Wrong merges are listed first.</p>
- <div class="seg" role="radiogroup" aria-label="Filter the queue" id="qseg"><button type="button" role="radio" aria-checked="true" data-t="all">All&nbsp; <span>%QUEUE%</span></button><button type="button" role="radio" aria-checked="false" data-t="bad" tabindex="-1">Wrong&nbsp; <span>%QBAD%</span></button><button type="button" role="radio" aria-checked="false" data-t="ok" tabindex="-1">Right&nbsp; <span>%QOK%</span></button></div>
- <div class="scroll"><table class="t" id="qt"><thead><tr><th>Accounts merged</th><th>Parent named</th><th>Conf.</th><th>Evidence given</th><th>Checked</th></tr></thead><tbody>%QROWS%</tbody></table></div>
- <details><summary>%UNSURE% merges held back below the line (%UNSUREOK% of them were right)</summary><div class="scroll"><table class="t"><thead><tr><th>Accounts</th><th>Conf.</th><th>Evidence given</th><th>Checked</th></tr></thead><tbody>%UROWS%</tbody></table></div></details>
+ <p class="note">Every merge the kit proposed, checked first against the parent company USAspending records. The record is filled in by the contractors and is often missing or out of date, so the %QBAD% merges it disagrees with were each checked again against public sources (press releases, filings, company sites), with a link for each. Of those, %DSAME% have one owner the record does not show, %DWRONG% are wrong, and %DUNCLEAR% are unclear. Wrong merges are listed first.</p>
+ <div class="seg" role="radiogroup" aria-label="Filter the queue" id="qseg"><button type="button" role="radio" aria-checked="true" data-t="all">All&nbsp; <span>%QUEUE%</span></button><button type="button" role="radio" aria-checked="false" data-t="bad" tabindex="-1">Wrong&nbsp; <span>%DWRONG%</span></button><button type="button" role="radio" aria-checked="false" data-t="disp" tabindex="-1">Record disagrees&nbsp; <span>%QDISP%</span></button><button type="button" role="radio" aria-checked="false" data-t="ok" tabindex="-1">Record agrees&nbsp; <span>%QOK%</span></button></div>
+ <div class="scroll tall"><table class="t" id="qt"><thead><tr><th>Accounts merged</th><th>Parent named</th><th>Conf.</th><th>Evidence given</th><th>Checked</th></tr></thead><tbody>%QROWS%</tbody></table></div>
+ <details><summary>%UNSURE% merges held back below the line (the record links %UNSUREOK% of them)</summary><div class="scroll"><table class="t"><thead><tr><th>Accounts</th><th>Conf.</th><th>Evidence given</th><th>Checked</th></tr></thead><tbody>%UROWS%</tbody></table></div></details>
 
- <h2 id="scores">Scored against the real parent links</h2>
- <p class="note">A pair is two rows that belong to the same family. Found means they ended up in one account; wrong means two different companies were put together.</p>
- <div class="scroll"><table class="t"><thead><tr><th>Setup</th><th>Pairs found</th><th>Recall</th><th>Wrong pairs</th><th>Dollars one owner sees</th></tr></thead><tbody>%SCORES%</tbody></table></div>
- <p class="note">Model calls for the whole list cost %COST% through the Message Batches API.</p>
+ <h2 id="scores">Scored against the government record</h2>
+ <p class="note">A pair is two rows the record puts in the same family. Found means they ended up in one account. Pairs the record does not link count against every setup here, including the real families it misses, so read the wrong-pair column with the source check above in mind.</p>
+ <div class="scroll"><table class="t"><thead><tr><th>Setup</th><th>Pairs found</th><th>Recall</th><th>Pairs the record does not link</th><th>Split companies made whole</th></tr></thead><tbody>%SCORES%</tbody></table></div>
+ <p class="note">Model calls cost %COST% in all: %MAPCOST% to map the whole list through the Message Batches API, and %AUDITCOST% for the source check.</p>
 </div>
 
 <aside class="side" aria-label="About this build">
  <nav aria-label="On this page"><a href="#board">Family board</a><a href="#why">Why split accounts matter</a><a href="#how">How it works</a><a href="#queue">The review queue</a><a href="#scores">Scores</a></nav>
- <div><h3>Data</h3><p>Public data from USAspending.gov: the top recipients of FY2025 federal contract dollars in NAICS 5415 (computer systems design and related services), with each one's parent company as USAspending records it. The account list holds only the name and city and state a CRM would hold; %DUPS% extra rows are other names those same companies have used, added as duplicate entries. The kit never reads the parent field; it is the answer key. Nothing is invented.</p></div>
+ <div><h3>Data</h3><p>Public data from USAspending.gov: the top recipients of FY2025 federal contract dollars in NAICS 5415 (computer systems design and related services), with each one's parent company as USAspending records it. The account list holds only the name and city and state a CRM would hold; %DUPS% extra rows are other names those same companies have used, added as duplicate entries. The kit never reads the parent field. It is the answer key, and where it disagrees with the kit, public sources settle it. Nothing is invented.</p></div>
  <div><h3>Run it yourself</h3><p>Python 3.12 and an Anthropic API key.</p><pre>pip install -r requirements.txt
 python scripts/fetch_usaspending.py
 python scripts/prepare.py
 python scripts/map_families.py
+python scripts/evaluate.py
+python scripts/audit_disputed.py
 python scripts/evaluate.py</pre></div>
  <div><a class="pill" href="https://github.com/pg2342-hub/account-family-map">Code on GitHub</a></div>
 </aside>
@@ -215,7 +222,7 @@ let view="raw",sel=null,all=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=x=>x>=1e9?`$${(x/1e9).toFixed(1)}B`:x>=1e6?`$${Math.round(x/1e6)}M`:x>=1e3?`$${Math.round(x/1e3)}K`:`$${Math.round(x)}`;
 const pct=x=>`${Math.round(100*x)}%`;
-const CAP={raw:"Every CRM row is its own account, so each gets its own agent.",baseline:"Rows merged when their names are 90% similar, the usual dedupe rule.",kit:"Safe merges plus the review queue, accepted as proposed."};
+const CAP={raw:"Every CRM row is its own account, so each gets its own agent.",baseline:"Rows merged when their names are 90% similar, the usual dedupe rule.",kit:"Exact-name merges plus the review queue, as proposed."};
 const KEY={raw:"raw",baseline:"baseline",kit:"kit"};
 const WITH={raw:null,baseline:"base_with_top",kit:"kit_with_top"};
 const seg=[...document.querySelectorAll('#board .seg button')];
@@ -224,11 +231,11 @@ seg.forEach((b,i)=>{b.addEventListener('click',()=>show(b.dataset.v));b.addEvent
 function render(){
  const c=D.cov[KEY[view]],s=D.scores[KEY[view]];
  document.getElementById('cap').textContent=CAP[view];
- document.getElementById('verdict-h').textContent=`One owner sees ${pct(c.share)} of each split company`;
- document.getElementById('takeaway').innerHTML=`Of ${c.families} companies that sit in two or more rows, <b>${c.families_whole} are one account</b> here, covering ${money(c.dollars_seen)} of their ${money(c.dollars)} in FY2025 contract dollars.`;
- document.getElementById('counts').innerHTML=`<div><b>${c.families_whole}</b>of ${c.families} split companies whole</div><div><b>${pct(s.recall)}</b>of same-company row pairs joined</div><div><b>${s.wrong_pairs}</b>row pairs joined wrongly</div><div><b>${pct(c.share)}</b>of dollars one owner sees</div>`;
+ document.getElementById('verdict-h').textContent=`${c.families_whole} of ${c.families} split companies are one account`;
+ document.getElementById('takeaway').innerHTML=`Of ${c.families} companies that sit in two or more rows, <b>${c.families_whole} are one account</b> here. The rest stay split across agents that each see part of the company.`;
+ document.getElementById('counts').innerHTML=`<div><b>${c.families_whole}</b>of ${c.families} split companies whole</div><div><b>${pct(s.recall)}</b>of same-company row pairs joined</div><div><b>${s.wrong_pairs}</b>row pairs the record does not link</div><div><b>${pct(c.share)}</b>of contract dollars the biggest row's owner sees</div>`;
  const cards=all?D.cards:D.cards.slice(0,24);
- document.getElementById('tiles').innerHTML=cards.map((k,i)=>{const sh=k[KEY[view]];const whole=sh>=0.999;return `<button type="button" class="tile ${whole?'whole':''}" aria-expanded="${sel===i}" data-i="${i}"><span class="name">${esc(k.family)}</span><span class="meter"><i style="width:${(100*sh).toFixed(1)}%"></i></span><span class="nums"><span><b>${k.rows.length}</b> rows</span><span>${pct(sh)} seen</span></span></button>`}).join('');
+ document.getElementById('tiles').innerHTML=cards.map((k,i)=>{const sh=k[KEY[view]];const whole=k[KEY[view]+'_whole'];return `<button type="button" class="tile ${whole?'whole':''}" aria-expanded="${sel===i}" data-i="${i}"><span class="name">${esc(k.family)}</span><span class="meter"><i style="width:${(100*sh).toFixed(1)}%"></i></span><span class="nums"><span><b>${k.rows.length}</b> rows</span><span>${whole?'one account':pct(sh)+' seen'}</span></span></button>`}).join('');
  document.querySelectorAll('button.tile').forEach(t=>t.addEventListener('click',()=>{sel=+t.dataset.i;render()}));
  document.getElementById('moreBtn').textContent=all?`Show the top 24`:`Show all ${D.cards.length} split companies`;
  detail();
