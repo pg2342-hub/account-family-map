@@ -9,6 +9,7 @@
 import json
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -64,15 +65,12 @@ def main():
 
     cache = RAW / "profiles.json"
     profiles = json.loads(cache.read_text()) if cache.exists() else {}
-    for k, r in enumerate(rows):
-        rid = r.get("recipient_id")
-        if not rid or rid in profiles:
-            continue
-        profiles[rid] = get(f"/recipient/{rid}/?year=all")
-        if k % 100 == 0:
-            print(f"profiles {k}/{len(rows)}")
-            cache.write_text(json.dumps(profiles, indent=1))
-        time.sleep(0.15)
+    todo = [r["recipient_id"] for r in rows if r.get("recipient_id") and r["recipient_id"] not in profiles]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for k, (rid, prof) in enumerate(zip(todo, ex.map(lambda x: get(f"/recipient/{x}/?year=all"), todo))):
+            profiles[rid] = prof
+            if k % 250 == 0:
+                print(f"profiles {k}/{len(todo)}", flush=True)
     cache.write_text(json.dumps(profiles, indent=1))
     print(f"{sum(1 for v in profiles.values() if v)} profiles")
 

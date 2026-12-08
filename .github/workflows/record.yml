@@ -36,6 +36,6 @@ jobs:
         run: |
           git config user.name "Pranav Gudise"
           git config user.email "273664482+pg2342-hub@users.noreply.github.com"
-          git add data runs docs || true
+          for d in data runs docs; do [ -e "$d" ] && git add "$d"; done; git status --short | head -20
           git commit -m "Record account pull, family map and demo page" || echo "no change"
           git push
