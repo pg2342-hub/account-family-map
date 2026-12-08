@@ -90,7 +90,7 @@ def main():
         fams = list(c.values())
         tot = sum(f["total"] for f in fams)
         seen = sum(f["seen"] for f in fams)
-        whole = sum(1 for f in fams if f["share"] >= 0.999)
+        whole = sum(1 for f in fams if f["whole"])
         return {"families": len(fams), "dollars": round(tot, 2), "dollars_seen": round(seen, 2),
                 "share": round(seen / tot, 4) if tot else 1.0, "families_whole": whole}
 
@@ -111,11 +111,43 @@ def main():
                                  "safe_with_top": gid["safe"][i] == gid["safe"][top]})
         fam = truth[top]["family"]
         card.update({k: cov[k][fam]["share"] for k in setups})
+        card.update({k + "_whole": cov[k][fam]["whole"] for k in setups})
         card["total"] = cov["raw"][fam]["total"]
         cards.append(card)
     cards.sort(key=lambda c: -c["total"])
 
+    # one line per merge for review: drop repeats and merges contained in a larger one
+    by_rows = {}
+    for q in queue:
+        by_rows.setdefault(frozenset(q["rows"]), q)
+    keys = sorted(by_rows, key=len, reverse=True)
+    keep = []
+    for k in keys:
+        if not any(k < big for big in keep):
+            keep.append(k)
+    queue = [by_rows[k] for k in keep]
+    by_rows = {}
+    for u in unsure:
+        by_rows.setdefault(frozenset(u["rows"]), u)
+    unsure = list(by_rows.values())
+
+    # merges the record calls wrong, checked against public sources (scripts/audit_disputed.py)
+    audit_path = ROOT / "runs/audit.json"
+    audit = json.loads(audit_path.read_text()) if audit_path.exists() else None
+    if audit:
+        verdict = {frozenset(a["rows"]): a for a in audit["items"]}
+        for q in queue:
+            if q["correct"]:
+                continue
+            a = verdict.get(frozenset(q["rows"]))
+            if a:
+                q["audit"] = {k: a.get(k) for k in ("verdict", "owner", "outside", "source", "note")}
+
     wrong = [q for q in queue if not q["correct"]]
+    tally = {}
+    for q in wrong:
+        v = q.get("audit", {}).get("verdict", "not checked")
+        tally[v] = tally.get(v, 0) + 1
     res = {
         "fiscal_year": C.FISCAL_YEAR, "naics": C.NAICS_PREFIX, "model": m["model"],
         "rows": len(accounts), "families": len(true_groups),
@@ -128,6 +160,8 @@ def main():
         "queue": len(queue), "queue_correct": len(queue) - len(wrong), "queue_wrong": len(wrong),
         "unsure": len(unsure), "unsure_correct": sum(1 for u in unsure if u["correct"]),
         "scores": scores, "coverage": {k: cov_summary(v) for k, v in cov.items()},
+        "disputed_check": tally,
+        "audit_cost_usd": audit["cost_usd"] if audit else 0,
         "cost_usd": m["cost_usd"], "usage": m["usage"],
         "queue_items": queue, "unsure_items": unsure, "cards": cards,
         "names": {i: by[i]["name"] for i in ids},
@@ -135,6 +169,7 @@ def main():
     (ROOT / "runs/results.json").write_text(json.dumps(res, indent=1))
     for k in setups:
         print(k, scores[k], res["coverage"][k])
+    print("disputed check", tally)
     print(f"queue {len(queue)} ({len(wrong)} wrong), unsure {len(unsure)}, safe wrong {res['safe_wrong']}")
 
 

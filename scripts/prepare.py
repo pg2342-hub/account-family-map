@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from afm.families import UF  # noqa: E402
 from afm.normalize import norm  # noqa: E402
 
 RAW = ROOT / "data/raw"
@@ -46,6 +47,21 @@ def main():
             accounts.append({"id": aid2, "name": alts[0], **base, "amount": 0.0})
             truth[aid2] = {"uei": p["uei"], "family": family, "family_name": family_name,
                            "level": level, "source": "other name it has used"}
+    # The answer key. USAspending links each child UEI to a parent UEI, but the same parent
+    # often shows up under several UEIs (one per registration). Two rows are one family when
+    # their parent UEIs match or their parent names match once cleaned.
+    uf = UF(sorted({t["family"] for t in truth.values()}))
+    by_name = {}
+    for t in truth.values():
+        k = norm(t["family_name"] or "")
+        if k:
+            if k in by_name:
+                uf.union(by_name[k], t["family"])
+            else:
+                by_name[k] = t["family"]
+    for t in truth.values():
+        t["record_parent_uei"] = t["family"]
+        t["family"] = uf.find(t["family"])
     (ROOT / "data/accounts.json").write_text(json.dumps(accounts, indent=1))
     (ROOT / "data/truth.json").write_text(json.dumps(truth, indent=1))
     fams = {}

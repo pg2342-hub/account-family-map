@@ -90,6 +90,7 @@ def main():
     for k, v in rep.items():
         page = page.replace(k, v)
     out = ROOT / "docs/index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
     subprocess.run([sys.executable, str(ROOT / "scripts/demo_chrome.py"), str(out), "--repo", REPO], check=True)
     (ROOT / "docs/.nojekyll").write_text("")

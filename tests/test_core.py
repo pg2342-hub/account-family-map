@@ -22,4 +22,4 @@ def test_union_find_and_coverage():
     uf.union("a", "b")
     rows = [{"id": "a", "amount": 60}, {"id": "b", "amount": 0}, {"id": "c", "amount": 40}]
     cov = coverage(uf.groups(), rows, {"a": "F", "b": "F", "c": "F"})
-    assert cov["F"]["share"] == 0.6
+    assert cov["F"]["share"] == 0.6 and cov["F"]["rows_together"] == 2 and not cov["F"]["whole"]

@@ -64,6 +64,8 @@ def coverage(groups, rows, truth_of):
         total = sum(m["amount"] for m in members)
         top = max(members, key=lambda m: m["amount"])
         seen = sum(m["amount"] for m in members if gid[m["id"]] == gid[top["id"]])
+        together = sum(1 for m in members if gid[m["id"]] == gid[top["id"]])
         out[f] = {"rows": len(members), "total": total, "seen": seen,
-                  "share": round(seen / total, 4) if total else 1.0}
+                  "share": round(seen / total, 4) if total else 1.0,
+                  "rows_together": together, "whole": together == len(members)}
     return out
