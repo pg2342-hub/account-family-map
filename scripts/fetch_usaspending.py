@@ -34,14 +34,16 @@ def post(path, body):
 
 
 def get(path):
-    for k in range(5):
+    """GET with backoff. USAspending answers 403 when called too fast; wait and retry."""
+    for k in range(6):
         r = S.get(f"{API}{path}", timeout=60)
         if r.status_code == 200:
             return r.json()
         if r.status_code == 404:
             return None
-        time.sleep(3 * (k + 1))
-    r.raise_for_status()
+        time.sleep(10 * (k + 1) if r.status_code in (403, 429) else 3 * (k + 1))
+    print(f"gave up on {path}: {r.status_code}", flush=True)
+    return None
 
 
 def main():
@@ -66,7 +68,7 @@ def main():
     cache = RAW / "profiles.json"
     profiles = json.loads(cache.read_text()) if cache.exists() else {}
     todo = [r["recipient_id"] for r in rows if r.get("recipient_id") and r["recipient_id"] not in profiles]
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         for k, (rid, prof) in enumerate(zip(todo, ex.map(lambda x: get(f"/recipient/{x}/?year=all"), todo))):
             profiles[rid] = prof
             if k % 250 == 0:
