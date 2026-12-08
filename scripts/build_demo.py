@@ -29,7 +29,8 @@ def pct(x):
 
 
 def e(s):
-    return html.escape(str(s))
+    # model-written evidence can carry dashes; the house style has none
+    return html.escape(str(s).replace("\u2014", ", ").replace("\u2013", "-"))
 
 
 def signature_svg():
